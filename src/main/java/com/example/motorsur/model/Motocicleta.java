@@ -46,6 +46,6 @@ public class Motocicleta extends Vehiculo implements Circulable {
 
     @Override
     public boolean permisoDeCirculacion() {
-        return false;
+        return isPermisoVigente();
     }
 }

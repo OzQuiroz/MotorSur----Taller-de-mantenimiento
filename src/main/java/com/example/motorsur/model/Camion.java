@@ -37,7 +37,7 @@ public class Camion extends Vehiculo implements Circulable {
 
     @Override
     public boolean permisoDeCirculacion() {
-        return false;
+        return isPermisoVigente();
     }
 
     @Override

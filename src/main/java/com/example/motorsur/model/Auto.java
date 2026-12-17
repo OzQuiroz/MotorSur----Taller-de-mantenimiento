@@ -38,7 +38,7 @@ public class Auto extends Vehiculo implements Circulable{
 
     @Override
     public boolean permisoDeCirculacion() {
-        return false;
+        return isPermisoVigente();
     }
 
     @Override

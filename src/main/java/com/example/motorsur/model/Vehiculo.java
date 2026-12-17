@@ -12,7 +12,8 @@ public abstract class Vehiculo {
     protected Vehiculo() {}
     public Vehiculo(String patente, String marca, String modelo,int anioDeFabricacion ,int kilometraje, Propietario propietario){
         this.patente = patente;
-        setMarca(marca);setModelo(modelo);setAnioDeFabricacion(anioDeFabricacion);setKilometraje(kilometraje);setPropietario(propietario);this.estado ="Recibido";
+        setMarca(marca);setModelo(modelo);setAnioDeFabricacion(anioDeFabricacion);setKilometraje(kilometraje);setPropietario(propietario);
+        this.estado ="Recibido";
     }
 
     public String getEstado() {
@@ -31,7 +32,12 @@ public abstract class Vehiculo {
     }
 
     public void setPropietario(Propietario propietario) {
-        this.propietario = propietario;
+        if (propietario != null){
+            this.propietario = propietario;
+        }else {
+            throw new IllegalArgumentException("Escriba el nombre completo del propietario.");
+        }
+
     }
 
     public String getPatente() {
@@ -43,7 +49,7 @@ public abstract class Vehiculo {
     }
 
     public void setMarca(String marca) {
-        if (!marca.isBlank()){
+        if (marca != null && !marca.isBlank()){
 
             this.marca = marca;
         }else {
@@ -56,7 +62,7 @@ public abstract class Vehiculo {
     }
 
     public void setModelo(String modelo) {
-        if (!modelo.isBlank()){
+        if (modelo != null && !modelo.isBlank()){
             this.modelo = modelo;
         }
         else {throw new IllegalArgumentException(" el modelo es obligatorio. Escriba el texto que falta.");}
@@ -67,7 +73,7 @@ public abstract class Vehiculo {
     }
 
     public void setAnioDeFabricacion(int anioDeFabricacion) {
-        if (anioDeFabricacion <1980 || anioDeFabricacion > 2026){
+        if (anioDeFabricacion <1980 || anioDeFabricacion > java.time.Year.now().getValue()){
             throw new IllegalArgumentException("Ingrese el año como número entero, entre 1980 y el año actual.");
         }
 

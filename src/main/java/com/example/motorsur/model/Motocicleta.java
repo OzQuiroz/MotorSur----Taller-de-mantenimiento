@@ -1,4 +1,48 @@
 package com.example.motorsur.model;
 
-public class Motocicleta {
+public class Motocicleta extends Vehiculo implements Circulable {
+    private int cilindrada;
+    private  String tipo;
+
+    protected Motocicleta(){}
+    public Motocicleta(String patente, String marca, String modelo, int anioDeFabricacion, int kilometraje, Propietario propietario, int cilindrada, String tipo) {
+        super(patente, marca, modelo, anioDeFabricacion, kilometraje, propietario);
+        setCilindrada(cilindrada);setTipo(tipo);
+    }
+
+    public int getCilindrada() {
+        return cilindrada;
+    }
+
+    public void setCilindrada(int cilindrada) {
+        if (cilindrada < 50 || cilindrada >2000){
+            throw new IllegalArgumentException("Ingrese la cilindrada como número entero, entre 50 y 2.000 cc.");
+        }
+        this.cilindrada = cilindrada;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        if (!tipo.equals("Urbana") && !tipo.equals("Deportiva") && !tipo.equals("Todoterreno")){
+            throw new IllegalArgumentException("Seleccione un tipo de uso: Urbana, Deportiva o Todoterreno.");
+        }
+        this.tipo = tipo;
+    }
+
+    @Override
+    public double calcularCosto() {
+        if (cilindrada> 250){
+            return 28000+7000;
+        }else {
+            return 28000;
+        }
+    }
+
+    @Override
+    public boolean permisoDeCirculacion() {
+        return false;
+    }
 }

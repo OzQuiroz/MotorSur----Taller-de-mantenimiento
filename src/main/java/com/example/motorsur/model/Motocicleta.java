@@ -7,6 +7,9 @@ public class Motocicleta extends Vehiculo implements Circulable {
     protected Motocicleta(){}
     public Motocicleta(String patente, String marca, String modelo, int anioDeFabricacion, int kilometraje, Propietario propietario, int cilindrada, String tipo) {
         super(patente, marca, modelo, anioDeFabricacion, kilometraje, propietario);
+        if (patente==null||(!patente.matches("[A-Z]{3}[0-9]{2}"))){
+            throw new IllegalArgumentException("La patente es obligatoria. Ingrésela en mayúsculas: 3 letras y 2 dígitos (BCD12).");
+        }
         setCilindrada(cilindrada);setTipo(tipo);
     }
 

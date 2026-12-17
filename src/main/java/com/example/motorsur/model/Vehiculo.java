@@ -9,6 +9,7 @@ public abstract class Vehiculo {
     private int kilometraje;
     private Propietario propietario;
     private String estado;
+    private boolean permisoVigente;
     protected Vehiculo() {}
     public Vehiculo(String patente, String marca, String modelo,int anioDeFabricacion ,int kilometraje, Propietario propietario){
         this.patente = patente;
@@ -98,4 +99,12 @@ public abstract class Vehiculo {
         this.id = id;
     }
     public abstract double calcularCosto();
+
+    public boolean isPermisoVigente() {
+        return permisoVigente;
+    }
+
+    public void setPermisoVigente(boolean permisoVigente) {
+        this.permisoVigente = permisoVigente;
+    }
 }

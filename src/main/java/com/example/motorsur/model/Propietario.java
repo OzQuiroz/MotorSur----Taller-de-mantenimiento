@@ -26,6 +26,9 @@ public class Propietario {
     }
 
     public void setRut(String rut) {
+        if (rut == null || (!rut.matches("[0-9]{7,8}[-]{1}[0-9K]{1}"))){
+            throw new IllegalArgumentException("Ingrese el RUT con guión y dígito verificador, por ejemplo 12345678-K.");
+        }
         this.rut = rut;
     }
 
@@ -34,7 +37,11 @@ public class Propietario {
     }
 
     public void setNombreCompleto(String nombreCompleto) {
-        this.nombreCompleto = nombreCompleto;
+        if (nombreCompleto != null && !nombreCompleto.isBlank()) {
+            this.nombreCompleto = nombreCompleto;
+        } else {
+            throw new IllegalArgumentException("Escriba el nombre completo del propietario.");
+        }
     }
 
     public String getTelefono() {
@@ -42,6 +49,9 @@ public class Propietario {
     }
 
     public void setTelefono(String telefono) {
+        if (telefono == null || !telefono.matches("[0-9]{9}")){
+            throw new IllegalArgumentException("Ingrese un teléfono de 9 dígitos, sólo números (ejemplo: 912345678).");
+        }
         this.telefono = telefono;
     }
 }

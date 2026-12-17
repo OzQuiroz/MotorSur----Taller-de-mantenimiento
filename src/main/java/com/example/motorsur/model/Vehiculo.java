@@ -1,41 +1,73 @@
 package com.example.motorsur.model;
 
-public class Vehiculo {
+public abstract class Vehiculo {
     private int id;
     private String patente;
     private String marca;
-    private int cilindrada;
-    private int peso_estimado;
-
-    protected Vehiculo() { }
-    public  Vehiculo(String patente, String marca, int cilindrada, int peso_estimado){
-        setPatente(patente); setMarca(marca); setCilindrada(cilindrada);setPeso_estimado(peso_estimado);
+    private String modelo;
+    private int anioDeFabricacion;
+    private int kilometraje;
+    private Propietario propietario;
+    private String estado;
+    protected Vehiculo() {}
+    public Vehiculo(String patente, String marca, String modelo,int anioDeFabricacion ,int kilometraje, Propietario propietario){
+        this.patente = patente;setMarca(marca);setModelo(modelo);setAnioDeFabricacion(anioDeFabricacion);setKilometraje(kilometraje);setPropietario(propietario);this.estado ="Recibido";
     }
 
-    public String getPatente() {return patente;}
-
-    public void setPatente(String patente) {
-        this.patente = patente;
+    public String getEstado() {
+        return estado;
     }
 
-    public String getMarca() {return marca;}
+    public void setEstado(String estado) {
+        if (!estado.equals("Recibido") && !estado.equals("En reparación") && !estado.equals("Listo") && !estado.equals("Entregado")){
+            throw new IllegalArgumentException("Estado Invalido.");
+        }
+        this.estado = estado;
+    }
+
+    public Propietario getPropietario() {
+        return propietario;
+    }
+
+    public void setPropietario(Propietario propietario) {
+        this.propietario = propietario;
+    }
+
+    public String getPatente() {
+        return patente;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
 
     public void setMarca(String marca) {
         this.marca = marca;
     }
 
-    public int getCilindrada() {return cilindrada;}
-
-    public void setCilindrada(int cilindrada) {
-        this.cilindrada = cilindrada;
+    public String getModelo() {
+        return modelo;
     }
 
-    public int getPeso_estimado() {return peso_estimado;}
-
-    public void setPeso_estimado(int peso_estimado) {
-        this.peso_estimado = peso_estimado;
+    public void setModelo(String modelo) {
+        this.modelo = modelo;
     }
 
+    public int getAnioDeFabricacion() {
+        return anioDeFabricacion;
+    }
+
+    public void setAnioDeFabricacion(int anioDeFabricacion) {
+        this.anioDeFabricacion = anioDeFabricacion;
+    }
+
+    public int getKilometraje() {
+        return kilometraje;
+    }
+
+    public void setKilometraje(int kilometraje) {
+        this.kilometraje = kilometraje;
+    }
     public int getId() {
         return id;
     }
@@ -43,4 +75,5 @@ public class Vehiculo {
     public void setId(int id) {
         this.id = id;
     }
+    public abstract double calcularCosto();
 }

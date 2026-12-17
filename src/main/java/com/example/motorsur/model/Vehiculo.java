@@ -11,7 +11,8 @@ public abstract class Vehiculo {
     private String estado;
     protected Vehiculo() {}
     public Vehiculo(String patente, String marca, String modelo,int anioDeFabricacion ,int kilometraje, Propietario propietario){
-        this.patente = patente;setMarca(marca);setModelo(modelo);setAnioDeFabricacion(anioDeFabricacion);setKilometraje(kilometraje);setPropietario(propietario);this.estado ="Recibido";
+        this.patente = patente;
+        setMarca(marca);setModelo(modelo);setAnioDeFabricacion(anioDeFabricacion);setKilometraje(kilometraje);setPropietario(propietario);this.estado ="Recibido";
     }
 
     public String getEstado() {
@@ -42,7 +43,12 @@ public abstract class Vehiculo {
     }
 
     public void setMarca(String marca) {
-        this.marca = marca;
+        if (!marca.isBlank()){
+
+            this.marca = marca;
+        }else {
+            throw new IllegalArgumentException("La marca es obligatorio. Escriba el texto que falta.");
+        }
     }
 
     public String getModelo() {
@@ -50,7 +56,10 @@ public abstract class Vehiculo {
     }
 
     public void setModelo(String modelo) {
-        this.modelo = modelo;
+        if (!modelo.isBlank()){
+            this.modelo = modelo;
+        }
+        else {throw new IllegalArgumentException(" el modelo es obligatorio. Escriba el texto que falta.");}
     }
 
     public int getAnioDeFabricacion() {
@@ -58,6 +67,10 @@ public abstract class Vehiculo {
     }
 
     public void setAnioDeFabricacion(int anioDeFabricacion) {
+        if (anioDeFabricacion <1980 || anioDeFabricacion > 2026){
+            throw new IllegalArgumentException("Ingrese el año como número entero, entre 1980 y el año actual.");
+        }
+
         this.anioDeFabricacion = anioDeFabricacion;
     }
 
@@ -66,7 +79,10 @@ public abstract class Vehiculo {
     }
 
     public void setKilometraje(int kilometraje) {
-        this.kilometraje = kilometraje;
+        if (kilometraje >=0){
+            this.kilometraje = kilometraje;
+        }
+        else {throw new IllegalArgumentException("Ingrese el kilometraje como número entero igual o mayor que 0.");}
     }
     public int getId() {
         return id;

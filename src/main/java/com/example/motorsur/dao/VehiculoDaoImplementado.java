@@ -69,6 +69,73 @@ public class VehiculoDaoImplementado implements VehiculoDao{
 
     }
 
+    private Vehiculo leerVehiculo(ResultSet resultado) throws SQLException{
+        String tipo = resultado.getString("tipo");
+        int propietarioId = resultado.getInt("propietario_id");
+        String patente = resultado.getString("patente");
+        String marca = resultado.getString("marca");
+        String modelo = resultado.getString("modelo");
+        int anioDeFabricacion = resultado.getInt("anio_de_fabricacion");
+        int kilometraje = resultado.getInt("kilometraje");
+        Vehiculo vehiculo = null;
+
+        Propietario propietario = new Propietario(
+                resultado.getString("rut"),
+                resultado.getString("nombre"),
+                resultado.getString("telefono")
+        );
+        propietario.setId(propietarioId);
+
+        if (tipo.equals("Auto")) {
+            Auto auto = new Auto(
+                    patente,
+                    marca,
+                    modelo,
+                    anioDeFabricacion,
+                    kilometraje,
+                    propietario,
+                    resultado.getInt("cantidad_de_puertas"),
+                    resultado.getString("combustible")
+
+
+            );
+
+            vehiculo = auto;
+
+        } else if (tipo.equals("Camion")) {
+            Camion camion = new Camion(
+                    patente,
+                    marca,
+                    modelo,
+                    anioDeFabricacion,
+                    kilometraje,
+                    propietario,
+                    resultado.getDouble("capacidad_de_carga"),
+                    resultado.getInt("cantidad_de_ejes")
+            );
+
+            vehiculo= camion;
+
+        }else {
+            Motocicleta motocicleta = new Motocicleta(
+                    patente,
+                    marca,
+                    modelo,
+                    anioDeFabricacion,
+                    kilometraje,
+                    propietario,
+                    resultado.getInt("cilindrada"),
+                    resultado.getString("tipo_de_uso")
+            );
+            vehiculo = motocicleta;
+        }
+        vehiculo.setId(resultado.getInt("id"));
+        vehiculo.setEstado(resultado.getString("estado"));
+        vehiculo.setPermisoVigente(resultado.getBoolean("permiso_vigente"));
+
+        return vehiculo;
+    }
+
     @Override
     public List<Vehiculo> listar() throws SQLException {
         String sql = """
@@ -90,69 +157,7 @@ public class VehiculoDaoImplementado implements VehiculoDao{
 
             while (resultado.next()){
 
-                String tipo = resultado.getString("tipo");
-                int propietarioId = resultado.getInt("propietario_id");
-                String patente = resultado.getString("patente");
-                String marca = resultado.getString("marca");
-                String modelo = resultado.getString("modelo");
-                int anioDeFabricacion = resultado.getInt("anio_de_fabricacion");
-                int kilometraje = resultado.getInt("kilometraje");
-                Vehiculo vehiculo = null;
-
-                Propietario propietario = new Propietario(
-                        resultado.getString("rut"),
-                        resultado.getString("nombre"),
-                        resultado.getString("telefono")
-                );
-                propietario.setId(propietarioId);
-
-                if (tipo.equals("Auto")) {
-                    Auto auto = new Auto(
-                            patente,
-                            marca,
-                            modelo,
-                            anioDeFabricacion,
-                            kilometraje,
-                            propietario,
-                            resultado.getInt("cantidad_de_puertas"),
-                            resultado.getString("combustible")
-
-
-                    );
-
-                    vehiculo = auto;
-
-                } else if (tipo.equals("Camion")) {
-                    Camion camion = new Camion(
-                            patente,
-                            marca,
-                            modelo,
-                            anioDeFabricacion,
-                            kilometraje,
-                            propietario,
-                            resultado.getDouble("capacidad_de_carga"),
-                            resultado.getInt("cantidad_de_ejes")
-                    );
-
-                    vehiculo= camion;
-
-                }else {
-                    Motocicleta motocicleta = new Motocicleta(
-                            patente,
-                            marca,
-                            modelo,
-                            anioDeFabricacion,
-                            kilometraje,
-                            propietario,
-                            resultado.getInt("cilindrada"),
-                            resultado.getString("tipo_de_uso")
-                    );
-                    vehiculo = motocicleta;
-                }
-                vehiculo.setId(resultado.getInt("id"));
-                vehiculo.setEstado(resultado.getString("estado"));
-                vehiculo.setPermisoVigente(resultado.getBoolean("permiso_vigente"));
-                vehiculos.add(vehiculo);
+                vehiculos.add(leerVehiculo(resultado));
 
             }
         }
@@ -161,6 +166,29 @@ public class VehiculoDaoImplementado implements VehiculoDao{
 
     @Override
     public Vehiculo buscarPorPatente(String patente) throws SQLException {
+        String sql = """
+                SELECT vehiculo.id, vehiculo.tipo, vehiculo.propietario_id,
+                vehiculo.patente, vehiculo.marca, vehiculo.modelo,
+                vehiculo.anio_de_fabricacion, vehiculo.kilometraje,
+                vehiculo.cantidad_de_puertas, vehiculo.combustible,
+                vehiculo.capacidad_de_carga, vehiculo.cantidad_de_ejes,
+                vehiculo.cilindrada, vehiculo.tipo_de_uso,
+                vehiculo.estado, vehiculo.permiso_vigente,
+                propietario.rut, propietario.nombre, propietario.telefono
+                FROM vehiculo
+                JOIN propietario ON vehiculo.propietario_id = propietario.id
+                WHERE vehiculo.patente= ?
+                """;
+        try (Connection con = Conexion.conectar(); PreparedStatement preparado = con.prepareStatement(sql);){
+            preparado.setString(1,patente);
+
+            try (ResultSet resultado = preparado.executeQuery()) {
+                if (resultado.next()){
+                    return leerVehiculo(resultado);
+                }
+            }
+
+        }
         return null;
     }
 

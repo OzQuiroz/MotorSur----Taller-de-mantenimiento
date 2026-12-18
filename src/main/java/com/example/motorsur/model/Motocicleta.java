@@ -4,7 +4,7 @@ public class Motocicleta extends Vehiculo implements Circulable {
     private int cilindrada;
     private  String tipo;
 
-    protected Motocicleta(){}
+    protected Motocicleta(int propietario_id, String patente, String marca, String modelo, int anioDeFabricacion, int kilometraje, String estado, boolean permisoVigente, int anInt, String string){}
     public Motocicleta(String patente, String marca, String modelo, int anioDeFabricacion, int kilometraje, Propietario propietario, int cilindrada, String tipo) {
         super(patente, marca, modelo, anioDeFabricacion, kilometraje, propietario);
         if (patente==null||(!patente.matches("[A-Z]{3}[0-9]{2}"))){

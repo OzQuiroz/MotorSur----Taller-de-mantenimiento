@@ -1,15 +1,10 @@
 package com.example.motorsur.dao;
 
 import com.example.motorsur.conexion.Conexion;
-import com.example.motorsur.model.Auto;
-import com.example.motorsur.model.Camion;
-import com.example.motorsur.model.Motocicleta;
-import com.example.motorsur.model.Vehiculo;
+import com.example.motorsur.model.*;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class VehiculoDaoImplementado implements VehiculoDao{
@@ -76,7 +71,92 @@ public class VehiculoDaoImplementado implements VehiculoDao{
 
     @Override
     public List<Vehiculo> listar() throws SQLException {
-        return List.of();
+        String sql = """
+                SELECT vehiculo.id, vehiculo.tipo, vehiculo.propietario_id,
+                vehiculo.patente, vehiculo.marca, vehiculo.modelo,
+                vehiculo.anio_de_fabricacion, vehiculo.kilometraje,
+                vehiculo.cantidad_de_puertas, vehiculo.combustible,
+                vehiculo.capacidad_de_carga, vehiculo.cantidad_de_ejes,
+                vehiculo.cilindrada, vehiculo.tipo_de_uso,
+                vehiculo.estado, vehiculo.permiso_vigente,
+                propietario.rut, propietario.nombre, propietario.telefono
+                FROM vehiculo
+                JOIN propietario ON vehiculo.propietario_id = propietario.id
+                """;
+        List<Vehiculo> vehiculos = new ArrayList<>();
+
+        try (Connection con = Conexion.conectar(); PreparedStatement preparado = con.prepareStatement(sql);
+             ResultSet resultado = preparado.executeQuery();){
+
+            while (resultado.next()){
+
+                String tipo = resultado.getString("tipo");
+                int propietarioId = resultado.getInt("propietario_id");
+                String patente = resultado.getString("patente");
+                String marca = resultado.getString("marca");
+                String modelo = resultado.getString("modelo");
+                int anioDeFabricacion = resultado.getInt("anio_de_fabricacion");
+                int kilometraje = resultado.getInt("kilometraje");
+                Vehiculo vehiculo = null;
+
+                Propietario propietario = new Propietario(
+                        resultado.getString("rut"),
+                        resultado.getString("nombre"),
+                        resultado.getString("telefono")
+                );
+                propietario.setId(propietarioId);
+
+                if (tipo.equals("Auto")) {
+                    Auto auto = new Auto(
+                            patente,
+                            marca,
+                            modelo,
+                            anioDeFabricacion,
+                            kilometraje,
+                            propietario,
+                            resultado.getInt("cantidad_de_puertas"),
+                            resultado.getString("combustible")
+
+
+                    );
+
+                    vehiculo = auto;
+
+                } else if (tipo.equals("Camion")) {
+                    Camion camion = new Camion(
+                            patente,
+                            marca,
+                            modelo,
+                            anioDeFabricacion,
+                            kilometraje,
+                            propietario,
+                            resultado.getDouble("capacidad_de_carga"),
+                            resultado.getInt("cantidad_de_ejes")
+                    );
+
+                    vehiculo= camion;
+
+                }else {
+                    Motocicleta motocicleta = new Motocicleta(
+                            patente,
+                            marca,
+                            modelo,
+                            anioDeFabricacion,
+                            kilometraje,
+                            propietario,
+                            resultado.getInt("cilindrada"),
+                            resultado.getString("tipo_de_uso")
+                    );
+                    vehiculo = motocicleta;
+                }
+                vehiculo.setId(resultado.getInt("id"));
+                vehiculo.setEstado(resultado.getString("estado"));
+                vehiculo.setPermisoVigente(resultado.getBoolean("permiso_vigente"));
+                vehiculos.add(vehiculo);
+
+            }
+        }
+        return vehiculos;
     }
 
     @Override

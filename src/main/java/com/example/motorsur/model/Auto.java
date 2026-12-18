@@ -5,7 +5,7 @@ public class Auto extends Vehiculo implements Circulable{
     private int cantidadDePuertas;
     private String combustible;
 
-    public Auto(int propietario_id, String patente, String marca, String modelo, int anioDeFabricacion, int kilometraje, String estado, boolean permisoVigente, int anInt, String string) {}
+    public Auto() {}
     public Auto(String patente,String marca, String modelo,int anioDeFabricacion, int kilometraje, Propietario propietario, int cantidadDePuertas, String combustible){
         super(patente, marca, modelo, anioDeFabricacion, kilometraje, propietario);
         if (patente==null||(!patente.matches("[A-Z]{4}[0-9]{2}")&& !patente.matches("[A-Z]{2}[0-9]{4}"))){

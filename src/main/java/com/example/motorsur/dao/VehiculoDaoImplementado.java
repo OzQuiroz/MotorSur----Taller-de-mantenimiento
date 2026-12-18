@@ -194,16 +194,81 @@ public class VehiculoDaoImplementado implements VehiculoDao{
 
     @Override
     public boolean actualizar(int id, Vehiculo vehiculo) throws SQLException {
-        return false;
+        String sql= """
+                UPDATE vehiculo
+                Set propietario_id = ?,marca = ?, modelo = ?, anio_de_fabricacion = ?, kilometraje = ?,
+                cantidad_de_puertas = ?, combustible = ?, capacidad_de_carga = ?,
+                cantidad_de_ejes = ?, cilindrada = ?, tipo_de_uso = ?, estado = ?, permiso_vigente = ?
+                WHERE id = ?;
+                """;
+        try (Connection con = Conexion.conectar(); PreparedStatement preparado = con.prepareStatement(sql)) {
+            preparado.setInt(1, vehiculo.getPropietario().getId());
+            preparado.setString(2, vehiculo.getMarca());
+            preparado.setString(3, vehiculo.getModelo());
+            preparado.setInt(4, vehiculo.getAnioDeFabricacion());
+            preparado.setInt(5, vehiculo.getKilometraje());
+            preparado.setString(12, vehiculo.getEstado());
+            preparado.setBoolean(13, vehiculo.isPermisoVigente());
+
+            if (vehiculo instanceof Auto) {
+                Auto auto = (Auto) vehiculo;
+                preparado.setInt(6, auto.getCantidadDePuertas());
+                preparado.setString(7, auto.getCombustible());
+
+                preparado.setNull(8, Types.DECIMAL);
+                preparado.setNull(9, Types.NUMERIC);
+                preparado.setNull(10, Types.NUMERIC);
+                preparado.setNull(11, Types.VARCHAR);
+
+            } else if (vehiculo instanceof Camion) {
+                Camion camion = (Camion) vehiculo;
+                preparado.setNull(6, Types.NUMERIC);
+                preparado.setNull(7, Types.VARCHAR);
+
+                preparado.setDouble(8, camion.getCapacidadDeCarga());
+                preparado.setInt(9, camion.getCantidadDeEjes());
+
+                preparado.setNull(10, Types.NUMERIC);
+                preparado.setNull(11, Types.VARCHAR);
+            } else {
+                Motocicleta motocicleta = (Motocicleta) vehiculo;
+                preparado.setNull(6, Types.NUMERIC);
+                preparado.setNull(7, Types.VARCHAR);
+                preparado.setNull(8, Types.DECIMAL);
+                preparado.setNull(9, Types.NUMERIC);
+
+                preparado.setInt(10, motocicleta.getCilindrada());
+                preparado.setString(11, motocicleta.getTipo());
+
+            }
+            preparado.setInt(14, id);
+            return preparado.executeUpdate() > 0;
+        }
     }
 
     @Override
     public boolean eliminar(int id) throws SQLException {
-        return false;
+        String sql = "DELETE FROM vehiculo WHERE id= ?";
+        try (Connection con = Conexion.conectar(); PreparedStatement preparado = con.prepareStatement(sql)){
+            preparado.setInt(1,id);
+            return preparado.executeUpdate() >0;
+
+        }
     }
 
     @Override
     public int contarPorPropietario(int idPropietario) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM vehiculo WHERE propietario_id = ?";
+
+        try (Connection con = Conexion.conectar(); PreparedStatement preparado = con.prepareStatement(sql)){
+            preparado.setInt(1,idPropietario);
+
+            try (ResultSet resultado = preparado.executeQuery()){
+                if (resultado.next()){
+                    return resultado.getInt(1);
+                }
+            }
+        }
         return 0;
     }
 }

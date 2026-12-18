@@ -103,6 +103,7 @@ public abstract class Vehiculo {
     public boolean isPermisoVigente() {
         return permisoVigente;
     }
+    public abstract String getTipoVehiculo();
 
     public void setPermisoVigente(boolean permisoVigente) {
         this.permisoVigente = permisoVigente;

@@ -44,4 +44,9 @@ public class Camion extends Vehiculo implements Circulable {
     public double calcularCosto() {
         return 80000+(15000*cantidadDeEjes);
     }
+
+    @Override
+    public String getTipoVehiculo() {
+        return "Camion";
+    }
 }

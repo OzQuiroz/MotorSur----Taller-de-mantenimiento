@@ -50,4 +50,9 @@ public class Auto extends Vehiculo implements Circulable{
         }else
             return 45000;
     }
+
+    @Override
+    public String getTipoVehiculo() {
+        return "Auto";
+    }
 }

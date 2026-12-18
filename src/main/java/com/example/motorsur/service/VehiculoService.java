@@ -26,11 +26,21 @@ public double precioMantencion(Vehiculo vehiculo) throws SQLException{
         repository.guardarVehiculo(vehiculo);
     }
 
+    public Propietario buscarPropietario(String rut) throws SQLException {
+        return repository.buscarPorRut(rut);
+    }
+
     private Propietario obtenerPropietario(Propietario datos) throws SQLException {
         Propietario propietario = repository.buscarPorRut(datos.getRut());
         if (propietario == null) {
             repository.guardarPropietario(datos);
             propietario = repository.buscarPorRut(datos.getRut());
+        } else if (!propietario.getNombreCompleto().equals(datos.getNombreCompleto())
+                || !propietario.getTelefono().equals(datos.getTelefono())) {
+            // El propietario ya existía: se conserva su id y se actualizan nombre y teléfono.
+            repository.actualizarPropietario(datos);
+            datos.setId(propietario.getId());
+            propietario = datos;
         }
         return propietario;
     }

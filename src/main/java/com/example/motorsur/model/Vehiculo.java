@@ -22,8 +22,8 @@ public abstract class Vehiculo {
     }
 
     public void setEstado(String estado) {
-        if (!estado.equals("Recibido") && !estado.equals("En reparación") && !estado.equals("Listo") && !estado.equals("Entregado")){
-            throw new IllegalArgumentException("Estado Invalido.");
+        if (estado == null || !estado.equals("Recibido") && !estado.equals("En reparación") && !estado.equals("Listo") && !estado.equals("Entregado")){
+            throw new IllegalArgumentException("Seleccione un estado de la lista: Recibido, En reparación, Listo o Entregado.");
         }
         this.estado = estado;
     }
@@ -36,7 +36,7 @@ public abstract class Vehiculo {
         if (propietario != null){
             this.propietario = propietario;
         }else {
-            throw new IllegalArgumentException("Escriba el nombre completo del propietario.");
+            throw new IllegalArgumentException("Ingrese los datos del propietario (RUT, nombre completo y teléfono).");
         }
 
     }
@@ -54,7 +54,7 @@ public abstract class Vehiculo {
 
             this.marca = marca;
         }else {
-            throw new IllegalArgumentException("La marca es obligatorio. Escriba el texto que falta.");
+            throw new IllegalArgumentException("La marca y el modelo son obligatorios. Escriba el texto que falta.");
         }
     }
 
@@ -66,7 +66,7 @@ public abstract class Vehiculo {
         if (modelo != null && !modelo.isBlank()){
             this.modelo = modelo;
         }
-        else {throw new IllegalArgumentException(" el modelo es obligatorio. Escriba el texto que falta.");}
+        else {throw new IllegalArgumentException("La marca y el modelo son obligatorios. Escriba el texto que falta.");}
     }
 
     public int getAnioDeFabricacion() {

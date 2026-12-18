@@ -4,7 +4,7 @@ public class Camion extends Vehiculo implements Circulable {
     private Double capacidadDeCarga;
     private int cantidadDeEjes;
 
-    protected Camion(int propietario_id, String patente, String marca, String modelo, int anioDeFabricacion, int kilometraje, String estado, boolean permisoVigente, double aDouble, int anInt) { }
+    protected Camion() { }
     public Camion(String patente, String marca, String modelo,int anioDeFabricacion, int kilometraje,Propietario propietario, Double capacidadDeCarga, int cantidadDeEjes){
         super(patente, marca, modelo, anioDeFabricacion, kilometraje, propietario);
         if (patente==null||(!patente.matches("[A-Z]{4}[0-9]{2}")&& !patente.matches("[A-Z]{2}[0-9]{4}"))){
